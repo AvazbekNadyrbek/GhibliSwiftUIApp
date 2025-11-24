@@ -8,26 +8,6 @@
 import Foundation
 import Observation
 
-enum APIError: LocalizedError {
-    case invalidURL
-    case invalidResponse
-    case decodingError(Error)
-    case networkError(Error)
-    
-    var errorDescription: String?{
-        switch self {
-        case .invalidURL:
-            return "Invalid URL"
-        case .invalidResponse:
-            return "Invalid Response"
-        case .decodingError(let error):
-            return "Decoding Error: \(error.localizedDescription)"
-        case .networkError(let error):
-            return "Network Error: \(error.localizedDescription)"
-        }
-    }
-}
-
 @Observable
 class FilmsViewModel {
     // Becaus our View can only be in ONE state at a time, we need to keep track of that state.

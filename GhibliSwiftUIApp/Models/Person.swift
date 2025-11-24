@@ -1,6 +1,6 @@
 import Foundation
 
-struct Person: Identifiable, Codable {
+struct Person: Identifiable, Codable, Equatable {
     let id: String
     let name: String
     let gender: String

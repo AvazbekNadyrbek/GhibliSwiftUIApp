@@ -8,7 +8,7 @@
 import Foundation
 
 struct MockGhibleService: GhibliService {
-    
+
     private struct SampleData: Decodable {
         let films: [Film]
         let people: [Person]
@@ -27,7 +27,7 @@ struct MockGhibleService: GhibliService {
             throw APIError.networkError(error)
         }
     }
-    
+    // MARK: - Protocol conformance
     func fetchFilms() async throws -> [Film] {
         
         let data = try loadData()
@@ -35,5 +35,16 @@ struct MockGhibleService: GhibliService {
         return data.films
     }
     
+    func fetchPerson(from URLString: String) async throws -> Person {
+        let data = try loadData()
+        
+        return data.people.first!
+    }
+    
+    // MARK: -> Preview/testing only
+    func fetchFilm() -> Film {
+        let data = try! loadData()
+        return data.films.first!
+    }
     
 }
